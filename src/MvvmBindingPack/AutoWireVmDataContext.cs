@@ -66,22 +66,22 @@ namespace MvvmBindingPack;
 /// General rules for forming View Model expected type names:
 ///
 /// If the View type namespace suffix section contains a "Views"(default see prop.ViewsNameSpaceSuffixSection),
-///  this section will be replaced on "ViewModels"(default see prop.ViewModelsNameSpaceSuffixSection). It forms
-///  a “expected namespace”.
+///  this section will be replaced with "ViewModels"(default see prop.ViewModelsNameSpaceSuffixSection). It forms
+///  an “expected namespace”.
 /// Example:
 ///   Trade.SuperUI.Views => Trade.SuperUI.ViewModels ,but(!)
 ///   Trade.SuperUI.Views.Views => Trade.SuperUI.Views.ViewModels
 ///   Trade.SuperUI.RViews => Trade.SuperUI.RViews
 ///
-///  If the View type namespace suffix section doesn't contains a "Views" suffix section and  the namespace 
+///  If the View type namespace suffix section doesn't contain a "Views" suffix section and the namespace 
 ///  has only one or two sections, in this case the suffix section "ViewModels"
-///  (default see prop.ViewModelsNameSpaceSuffixSection) will be added. It forms a “expected namespace”.
+///  (default see prop.ViewModelsNameSpaceSuffixSection) will be added. It forms an “expected namespace”.
 /// Example:
 ///   Trade.TicketPanel => Trade.TicketPanel.ViewModel ,or(!)
 ///   Trade => Trade.ViewModel
 ///
 ///  If a type name(i.e.x:Class name) or x:Name contains "View" substring(default see prop."OldViewNamePart"), 
-///  it will be replaced all occurrence on "ViewModel" substring(default see prop. "NewViewModelNamePart").
+///  all occurrences will be replaced with the "ViewModel" substring(default see prop. "NewViewModelNamePart").
 ///  They form a pair  of  "expected type names”.
 /// Example:
 ///   TicketViewPanel => TicketViewModelPanel ,but(!)
@@ -94,10 +94,10 @@ namespace MvvmBindingPack;
 ///  The list of candidate types and interfaces (see IncludeInterfaces) will be obtained from all loaded 
 ///  assemblies by filtering with "expected  namespace". Each candidate type name will be examined 
 ///  on best matching to “expected name”.
-///  Each possible candidate name will be split into a cased parts and matched against "desired name candidate“ 
+///  Each possible candidate name will be split into cased parts and matched against "desired name candidate“ 
 ///  parts.
 ///  The first candidate type with the full parts match will be selected.
-///  If you set “UseMaxNameSubMatch” flag true, the first candidate with a sub-match type name will selected.
+///  If you set “UseMaxNameSubMatch” flag true, the first candidate with a sub-match type name will be selected.
 ///
 ///  Obtain instance of the View Model type.
 ///
@@ -179,14 +179,14 @@ public class AutoWireVmDataContext
     }
 
     /// <summary>
-    /// Overwrites the  x:Class namespace; it will be used for exact defining of the view model expected type
-    /// namespace. Original, the x:Class namespace will be ignored.
+    /// Overwrites the x:Class namespace; it will be used to define the exact view model expected type
+    /// namespace. The original x:Class namespace will be ignored.
     /// </summary>
     public string ViewModelNamespaceOverwrite { get; set; }
 
     /// <summary>
-    /// Overwrites the  x:Class name; it will be used for exact type name defining  of view model expected type
-    /// name candidates. Original, the x:Class name will be ignored.
+    /// Overwrites the x:Class name; it will be used to define the exact type name of the view model expected type
+    /// name candidates. The original x:Class name will be ignored.
     /// </summary>
     public string ViewModelNameOverwrite { get; set; }
 
@@ -220,9 +220,9 @@ public class AutoWireVmDataContext
     public bool ResolveCreateInstance { get; set; } = true;
 
     /// <summary>
-    ///  Defines the additional sub matching ("start with") rule when a  View Model expected name 
-    ///  compared to a View Model candidate name. If it is set to 'true', the View Model expected name
-    ///  is considered as a match to a name if starts with 'View Model expected name'. 
+    ///  Defines the additional sub matching ("start with") rule used when a View Model expected name
+    ///  is compared to a View Model candidate name. If it is set to 'true', a View Model candidate name
+    ///  is considered a match if it starts with the 'View Model expected name'.
     /// </summary>
     /// <example>
     /// The View Model expected name "FrameCapturePrice" will match to the View Model 
@@ -231,13 +231,13 @@ public class AutoWireVmDataContext
     public bool UseMaxNameSubMatch { get; set; }
 
     /// <summary>
-    /// Defines the namespace section suffix (default "Views"). It will be replaced (if it is exist)
-    ///  on the "ViewModelsNamespaceSuffixSection" property value. 
+    /// Defines the namespace section suffix (default "Views"). It will be replaced (if it exists)
+    ///  with the "ViewModelsNamespaceSuffixSection" property value.
     /// </summary>
     /// <remarks>Ignored when the "ViewModelNamespaceOverwrite" is set.</remarks>
     /// <example>
-    /// The namespace 'Trade.GUI.Application.Views' will be transfered into  'Trade.GUI.Application.ViewModels'
-    /// The namespace 'Trade.GUI.Application' will be transfered into  'Trade.GUI.Application.ViewModels'.
+    /// The namespace 'Trade.GUI.Application.Views' will be transformed into 'Trade.GUI.Application.ViewModels'.
+    /// The namespace 'Trade.GUI.Application' will be transformed into 'Trade.GUI.Application.ViewModels'.
     /// </example>
     public string ViewsNamespaceSuffixSection { get; set; } = "Views";
 
@@ -245,36 +245,36 @@ public class AutoWireVmDataContext
     ///  Defines the namespace section suffix  (default "ViewModels"). It will be used as a replacement.
     /// </summary>
     /// <example>
-    /// The namespace 'Trade.GUI.Application.Views' will be transfered into  'Trade.GUI.Application.ViewModels'
-    /// The namespace 'Trade.GUI.Application' will be transfered into  'Trade.GUI.Application.ViewModels'
+    /// The namespace 'Trade.GUI.Application.Views' will be transformed into 'Trade.GUI.Application.ViewModels'.
+    /// The namespace 'Trade.GUI.Application' will be transformed into 'Trade.GUI.Application.ViewModels'.
     /// </example>
     /// <remarks>Ignored when the "ViewModelNamespaceOverwrite" is set.</remarks>
     public string ViewModelsNamespaceSuffixSection { get; set; } = "ViewModels";
 
     /// <summary>
-    ///Defines the part of the class type name (default "View"). If it is exist, it will be replaced on the value 
+    /// Defines the part of the class type name (default "View"). If it exists, it will be replaced with the value
     /// of the property "NewViewModelNamePart". It is ignored when the "ViewModelNameOverwrite" is set.
     /// </summary>
     /// <example>
-    /// The name "MainPageView" will be transfered into  "MainPageViewModel".
-    /// The name "MainPageViewFrame_1" will be transfered into  "MainPageViewModelFrame_1".
-    /// The name "MainPage" will be the same "MainPage".
+    /// The name "MainPageView" will be transformed into "MainPageViewModel".
+    /// The name "MainPageViewFrame_1" will be transformed into "MainPageViewModelFrame_1".
+    /// The name "MainPage" will stay "MainPage".
     /// </example>
     public string OldViewNamePart { get; set; } = "View";
 
     /// <summary>
-    /// Defines the part of the class type name (default "ViewModel").It is ignored when the "ViewModelNameOverwrite" is set. 
+    /// Defines the part of the class type name (default "ViewModel"). It is ignored when the "ViewModelNameOverwrite" is set.
     /// </summary>
     public string NewViewModelNamePart { get; set; } = "ViewModel";
 
     /// <summary>
     /// If it is set to 'true', there will be included interfaces from the loaded assemblies into the list of type candidates.
-    /// Default value is true. It allows to use the interfaces in ViewModelNameOverwrite  and resolve them via IoC container.
+    /// Default value is true. It allows using interfaces in ViewModelNameOverwrite and resolving them via the IoC container.
     /// </summary>
     public bool IncludeInterfaces { get; set; } = true;
 
     /// <summary>
-    ///  Ioc resolver flag.f it is set to 'true', the  IoC type will be attempted to be resolved with using type and x:Name (if it was set!!!).
+    ///  IoC resolver flag. If it is set to 'true', the IoC container will try to resolve the type using both the type and the x:Name (if it was set).
     ///  Default value is false.
     /// </summary>
     public bool IocXName { get; set; }

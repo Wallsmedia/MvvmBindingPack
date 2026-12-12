@@ -1,7 +1,7 @@
 {
   "sdk": {
-    "version": "9.0",
-    "rollForward": "patch",
-    "allowPrerelease": false
+    "version": "11.0.100",
+    "allowPrerelease": false,
+    "rollForward": "latestMinor"
   }
 }

@@ -20,20 +20,20 @@ using System.Runtime.CompilerServices;
 namespace MvvmBindingPack;
 
 /// <summary>
-/// Class implements the basic case of : INotifyPropertyChanged
+/// Provides a basic implementation of <see cref="INotifyPropertyChanged"/>.
 /// </summary>
 public class NotifyPropertyChangedBase : INotifyPropertyChanged
 {
     /// <summary>
-    /// Implementation of INotifyPropertyChanged interface
+    /// Occurs when a property value changes.
     /// </summary>
     public event PropertyChangedEventHandler PropertyChanged;
 
     /// <summary>
-    /// This method is called by the Set accessory of each property.
+    /// This method is called by the set accessor of each property.
     /// </summary>
     /// <param name="propertyName">The CallerMemberName attribute that is applied to the optional 
-    /// propertyNameparameter causes the property name of the caller to be substituted as an argument.
+    /// propertyName parameter causes the property name of the caller to be substituted as an argument.
     /// </param>
 #if !NET40
     protected void NotifyPropertyChanged([CallerMemberName] String propertyName = "")
@@ -48,9 +48,9 @@ public class NotifyPropertyChangedBase : INotifyPropertyChanged
     }
 
     /// <summary>
-    /// Implementation of INotifyPropertyChanged interface
+    /// Raises <see cref="PropertyChanged"/> for the property selected by a lambda expression, for example <c>() =&gt; Name</c>.
     /// </summary>
-    /// <param name="exp">Lambda expression.</param>
+    /// <param name="exp">The lambda expression that selects the property.</param>
     public void NotifyPropertyChanged(Expression<Func<object>> exp)
     {
         MemberExpression body = exp.Body as MemberExpression;

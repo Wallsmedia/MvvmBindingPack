@@ -90,13 +90,13 @@ public class LocateDataContext : MarkupExtension
     /// <summary>
     /// The method name of the source instance that has RoutedEventHandler delegate signature.
     /// The method name is used to search in DataContext object methods.
-    /// It's priority versus 'PropertyName'.
+    /// It has priority over 'PropertyName'.
     /// </summary>
     public String MethodName { get; set; }
 
     /// <summary>
     /// The property name is used to search in DataContext object properties.
-    /// It doesn't has a priority versus 'MethodName'. 
+    /// It has no priority over 'MethodName'.
     /// </summary>
     public String PropertyName { get; set; }
 

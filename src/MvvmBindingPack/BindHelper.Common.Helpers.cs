@@ -43,7 +43,7 @@ public class XClassTypeNameElement
     /// </summary>
     public string XNameForXClass;
     /// <summary>
-    /// The type that owners this dependency object.
+    /// The type that owns this dependency object.
     /// </summary>
     public Type XClassType;
     /// <summary>
@@ -453,7 +453,7 @@ public static partial class BindHelper
     }
 
     /// <summary>
-    /// Locates a dependency by looking of the proper name of static filed in located type in loaded assemblies.
+    /// Locates a dependency property by looking up the proper name of a static field in the located type in loaded assemblies.
     /// </summary>
     /// <param name="propertyName">Property name.</param>
     /// <param name="typeName"></param>
@@ -532,11 +532,11 @@ public static partial class BindHelper
     }
 
     /// <summary>
-    /// Locates a dependency by looking of the proper name of static filed in located type in loaded assemblies.
+    /// Locates a dependency property key by looking up the proper name of a static field in the located type in loaded assemblies.
     /// </summary>
     /// <param name="propertyName">Property name.</param>
     /// <param name="typeName"></param>
-    /// <returns> Returns System.Windows.DependencyProperty object or null.</returns>
+    /// <returns> Returns System.Windows.DependencyPropertyKey object or null.</returns>
     public static DependencyPropertyKey LocateDependencyPropertyKeyFromTypeHive(string propertyName, string typeName)
     {
         /* locate the type from current assemblies */
@@ -571,7 +571,7 @@ public static partial class BindHelper
 #endif
 
     /// <summary>
-    /// Locates a routed event by looking of the proper name of static filed in located type in loaded assemblies.
+    /// Locates a routed event by looking up the proper name of a static field in the located type in loaded assemblies.
     /// </summary>
     /// <param name="eventName">Event name.</param>
     /// <param name="typeName"></param>
@@ -637,7 +637,7 @@ public static partial class BindHelper
 
     /// <summary>
     /// Splits the name into  parts by a capital case and '_'.
-    /// The character '_' doesn't include into the name part.
+    /// The character '_' is not included in the name part.
     /// </summary>
     /// <param name="pascalCasedName"></param>
     /// <returns>The list of parts.</returns>
@@ -729,7 +729,7 @@ public static partial class BindHelper
     }
 
     /// <summary>
-    /// Checks if the method names starts from the specifics prefixes.
+    /// Checks if the method name starts with one of the specified prefixes.
     /// </summary>
     /// <param name="fullName">The method name.</param>
     /// <returns>True if it starts from the specific prefix.</returns>

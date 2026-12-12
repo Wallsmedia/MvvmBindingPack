@@ -44,7 +44,7 @@ public static partial class BindXAML
 #endif
     /// <summary>
     /// The attached dependency property returns the fake collection; it's used to add events to a FrameWorkElement object.
-    /// It provides the fake collection which executes the the delegate "ProcessAddEventItems" 
+    /// It provides the fake collection which executes the delegate "ProcessAddEventItems" 
     /// when "Add" a new item to the collection.
     /// </summary>
     /// <param name="dependencyObject">The target object for an attached dependency property.</param>

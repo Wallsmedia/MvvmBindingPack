@@ -58,7 +58,7 @@ public class ViewXNameSourceTarget
     /// </summary>
     public string XName { get; set; }
     /// <summary>
-    /// The target nameof the property or event.
+    /// The target name of the property or event.
     /// </summary>
     public string TargetName { get; set; }
     /// <summary>
@@ -108,7 +108,7 @@ public class ViewXNameSourceTarget
     public RoutedEvent RoutedEvent { get; set; }
 #if !WINDOWS_UWP
     /// <summary>
-    /// Retruns true if the property is readonly.
+    /// Returns true if the property is readonly.
     /// </summary>
     public bool IsReadOnlyDpProperty { get { return DependencyPropertyKey != null; } }
 #endif

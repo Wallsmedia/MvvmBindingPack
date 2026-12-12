@@ -40,10 +40,10 @@ public class BindCommand : BindCommandBase, ICommand
 {
 
     /// <summary>
-    /// It is a "back-door" feature which allows to setup the source object. If it is not set on, by default,
+    /// It is a "back-door" feature which allows setting up the source object. If it is not set, by default,
     /// the markup extension will use the defined DataContext property value.
     /// It is referring to the source object which has the method or property used by the markup extension. 
-    /// There may be used {IocBinding ...} or other "agnostic" mark up extension(not {Binding ...}) which provides by the independent way a source object.
+    /// There may be used {IocBinding ...} or other "agnostic" mark up extension(not {Binding ...}) which provides a source object independently.
     /// </summary>
 #if !WINDOWS_UWP
     [ConstructorArgument("source")]
@@ -63,7 +63,7 @@ public class BindCommand : BindCommandBase, ICommand
 
     /// <summary>
     /// Get a source object for binding. 
-    /// If it is not set on, by default the method will search the first defined DataContext property value.
+    /// If it is not set, by default the method will search the first defined DataContext property value.
     /// </summary>
     /// <param name="serviceProvider">Object that can provide services for the markup extension.</param>
     /// <returns>Reference to a source object.</returns>

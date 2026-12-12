@@ -51,7 +51,7 @@ public abstract class BindCommandBase : MarkupExtension
     protected object TargetProperty { get; set; }
 
     /// <summary>
-    /// THe ICommand interface proxy class hat was provided as a resulted.
+    /// The <see cref="ICommand"/> proxy instance that was resolved and provided as the result.
     /// </summary>
     protected object ResolvedCommand { get; set; }
 
@@ -63,69 +63,69 @@ public abstract class BindCommandBase : MarkupExtension
     protected abstract object ObtainSourceObject(IServiceProvider serviceProvider);
 
     /// <summary>
-    /// If set on true, it will be used weak references when binding.
-    /// This mode will provide weak referenced 'event CanExecuteChanged' for <see cref="ICommand"/> interface.
+    /// If set to true, weak references are used when binding.
+    /// This mode provides a weak referenced 'event CanExecuteChanged' for the <see cref="ICommand"/> interface.
     /// </summary>
     public bool WeakBinding { get; set; }
 
     /// <summary>
-    ///  If it is set to “true”, all DataContext properties in the logical tree will be scanned until the math to a property
-    ///  or method name (PropertyName, MethodName). Smart feature allows to ignore the current DataContext property value and
-    ///  traverse to other parent DataContext value.If set on true, it will cause to scan for the DataContext property objects
-    ///  over the trees and get the first one that contains the binding property or method. It used in case when there is need 
-    ///  to ignore the binding ItemsSource DataContext for the ItemsControl item, just bind a Button to a View Model for 
-    ///  the item of the ListView or so on.
+    ///  If it is set to “true”, all DataContext properties in the logical tree will be scanned until a match to a property
+    ///  or method name (PropertyName, MethodName) is found. This smart feature allows ignoring the current DataContext property value and
+    ///  traversing to another parent DataContext value. It scans the DataContext property objects
+    ///  over the trees and gets the first one that contains the binding property or method. It is used when there is a need
+    ///  to ignore the ItemsSource DataContext of an ItemsControl item, for example to bind a Button to a View Model instead of
+    ///  the item of a ListView.
     /// </summary>
     public bool DeepScanAllTrees { get; set; }
 
     /// <summary>
     /// The method name of a source instance that performs as <see cref="ICommand.Execute"/> method.
-    /// It's mutually exclusive versus 'ExecutePropertyName'.
+    /// It's mutually exclusive with 'ExecutePropertyName'.
     /// </summary>
     public String ExecuteMethodName { get; set; }
 
     /// <summary>
     /// The property name of a source instance that has a type of <see cref="System.Action"/> delegate
     /// that performs as <see cref="ICommand.Execute"/> method.
-    /// It's mutually exclusive versus 'ExecuteMethodName'.
+    /// It's mutually exclusive with 'ExecuteMethodName'.
     /// </summary>
     public String ExecutePropertyName { get; set; }
 
     /// <summary>
-    /// The property name of a source instance that refers to Boolean property that would be return 
-    /// by <see cref="ICommand.CanExecute"/> method. INotifyPropertyChanged interface will be subscribed
-    /// to trigger event "event EventHandler <see cref="ICommand.CanExecuteChanged"/>".
-    /// It's mutually exclusive versus CanExecuteMethodName, CanExecutePropertyName,
+    /// The property name of a source instance that refers to a Boolean property whose value is returned
+    /// by the <see cref="ICommand.CanExecute"/> method. The INotifyPropertyChanged interface is subscribed to
+    /// trigger the "event EventHandler <see cref="ICommand.CanExecuteChanged"/>".
+    /// It's mutually exclusive with CanExecuteMethodName, CanExecutePropertyName,
     /// EventToInvokeCanExecuteChanged and PropertyActionCanExecuteChanged.
     /// </summary>
     public String CanExecuteBooleanPropertyName { get; set; }
 
     /// <summary>
     /// The method name of a source instance that performs as <see cref="ICommand.CanExecute"/> method.
-    /// It's mutually exclusive versus 'CanExecutePropertyName'.
+    /// It's mutually exclusive with 'CanExecutePropertyName'.
     /// </summary>
     public String CanExecuteMethodName { get; set; }
 
     /// <summary>
     /// The property name of a source instance that has a type of System.Func &lt; object, bool &gt; delegate
     /// that performs as <see cref="ICommand.CanExecute"/> method.
-    /// It's mutually exclusive versus 'CanExecuteMethodName'.
+    /// It's mutually exclusive with 'CanExecuteMethodName'.
     /// </summary>
     public String CanExecutePropertyName { get; set; }
 
     /// <summary>
-    /// Name of an event class member to which will be added a delegate for rising an event in the proxy class, "event EventHandler <see cref="ICommand.CanExecuteChanged"/>".
-    /// Notification delegate of types <see cref="System.Action"/> or <see cref="EventHandler"/> will be added or removed synchronously when the event handler will be add or removed in 
+    /// Name of an event member of the source class to which a delegate is added for raising the proxy class event, "event EventHandler <see cref="ICommand.CanExecuteChanged"/>".
+    /// A notification delegate of type <see cref="System.Action"/> or <see cref="EventHandler"/> is added or removed synchronously when an event handler is added or removed in
     /// "event EventHandler <see cref="ICommand.CanExecuteChanged"/>".
-    /// It's mutually exclusive versus 'PropertyActionCanExecuteChanged'.
+    /// It's mutually exclusive with 'PropertyActionCanExecuteChanged'.
     /// </summary>
     public String EventToInvokeCanExecuteChanged { get; set; }
 
     /// <summary>
-    /// Name of a property that will accept a delegate of <see cref="System.Action"/> type that can be used for rising an event in the proxy class, "event EventHandler <see cref="ICommand.CanExecuteChanged"/>".
-    /// Notification delegate of types <see cref="System.Action"/> or <see cref="EventHandler"/> will be set or cleared synchronously when the event handler will be add or removed in 
+    /// Name of a property that accepts a delegate of <see cref="System.Action"/> type that can be used for raising the proxy class event, "event EventHandler <see cref="ICommand.CanExecuteChanged"/>".
+    /// A notification delegate of type <see cref="System.Action"/> or <see cref="EventHandler"/> is set or cleared synchronously when an event handler is added or removed in
     /// "event EventHandler <see cref="ICommand.CanExecuteChanged"/>".
-    /// It's mutually exclusive versus 'EventToInvokeCanExecuteChanged'.
+    /// It's mutually exclusive with 'EventToInvokeCanExecuteChanged'.
     /// </summary>
     public String PropertyActionCanExecuteChanged { get; set; }
 

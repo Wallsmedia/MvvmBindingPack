@@ -7,33 +7,33 @@
         <member name="T:MvvmBindingPack.AutoWireViewConrols">
              <summary>
              XAML WPF and Win Store Application -  MVVM Behavior Extension Enhancer.
-             <para>The Behavior Extension Enhancer logic is based on using of the x:Name directive. x:Name directive uniquely identifies XAML-defined elements in a XAML namescope. </para>
+             <para>The Behavior Extension Enhancer logic is based on the x:Name directive. The x:Name directive uniquely identifies XAML-defined elements in a XAML namescope. </para>
              <para> AutoWireViewConrols wires and binds x:Named XAML-defined elements or View XAML UI elements to View Model properties, methods and fields. </para>
-             <para>The View (XAML) element targets are dependency properties or routing events. They are subject of binding to properties,fields and methods in a View Model class.</para>
+             <para>The View (XAML) element targets are dependency properties or routing events. They are subject to binding to properties, fields and methods in a View Model class.</para>
              <para>__</para>
              
              View Control General Wiring - Binding rules:
              <para>__</para>
              
-             <para> - The x:Named View (XAML) element can be bind one to many distinguish properties, fields or methods, in a View Model.</para>
-             <para> - The View Model properties has a priority to bind over the methods. </para>
-             <para> - The fist found match will be bind fist. The order of the declaration may be applicable in ambiguous cases.</para>
-             <para> - It is used always the full name match, a part sub match is used as an option, see the 'UseMaxNameSubMatch' property.</para>
-             <para> - One to One: The View Model property or event can be bind only once for one x:Named View XAML-defined element.</para> 
-             <para> - View element targets will be bind to View Model element targets.</para> 
+             <para> - The x:Named View (XAML) element can be bound to many distinct properties, fields or methods in a View Model.</para>
+             <para> - The View Model properties have priority over methods when binding. </para>
+             <para> - The first found match is bound first. The order of the declaration may be applicable in ambiguous cases.</para>
+             <para> - The full name match is always used; a partial sub-match is optional, see the 'UseMaxNameSubMatch' property.</para>
+             <para> - One to One: The View Model property or event can be bound only once to one x:Named View XAML-defined element.</para> 
+             <para> - View element targets are bound to View Model element targets.</para> 
              <para> - The desired target names should be defined in the View Model.</para>
              <para> - The View Model name without targets will be ignored.</para>
              <para>__</para>
              
              <para> View Model ==> View name matching rules:</para>
              <para> The name is split into parts by capital letter or '_'. </para>
-             <para>   The character '_' is not included into parts.</para>
+             <para>   The character '_' is not included in the parts.</para>
              <para>  - The View x:Name="_Example_Name_"   -> The x:Name is ignored as it starts with "_".</para>
              <para>__</para>
              
-             <para>  - The View name "Example_Name_"  will considered as matching parts {"Example","Name"}</para>
-             <para>  - The View name "ExampleName"  will considered as matching parts {"Example","Name"}</para>
-             <para>  - The View name "exampleName_Ver1"  will considered as matching parts {"example","Name","Ver1"}</para>
+             <para>  - The View name "Example_Name_"  will be considered as matching parts {"Example","Name"}</para>
+             <para>  - The View name "ExampleName"  will be considered as matching parts {"Example","Name"}</para>
+             <para>  - The View name "exampleName_Ver1"  will be considered as matching parts {"example","Name","Ver1"}</para>
              <para>  - The attached property or event name should be set in format "TypeOwner.Name" example "Grid.Row", "Mouse.MouseMove" ...</para>
              <para>__</para>
               
@@ -263,9 +263,9 @@
         <member name="P:MvvmBindingPack.AutoWireViewConrols.Source">
             <summary>
              Gets or sets the object to use as the wiring source i.e. View Model instance. It has priority over 'SourcePropertyName'.
-            It is a "back-door" feature which allows to setup the source object. If it is not set on, by default,
+            It is a "back-door" feature which allows setting up the source object. If it is not set, by default,
             the markup extension will use the defined DataContext property value or redefined by 'SourcePropertyName'.
-            There may be used {IocBinding ...} or other "agnostic" mark up extension(not {Binding ...}) which provides by the independent way a source object.
+            There may be used {IocBinding ...} or other "agnostic" mark up extension(not {Binding ...}) which provides a source object independently.
             </summary>
         </member>
         <member name="P:MvvmBindingPack.AutoWireViewConrols.UseMaxNameSubMatch">
@@ -422,22 +422,22 @@
              General rules for forming View Model expected type names:
             
              If the View type namespace suffix section contains a "Views"(default see prop.ViewsNameSpaceSuffixSection),
-              this section will be replaced on "ViewModels"(default see prop.ViewModelsNameSpaceSuffixSection). It forms
-              a “expected namespace”.
+              this section will be replaced with "ViewModels"(default see prop.ViewModelsNameSpaceSuffixSection). It forms
+              an “expected namespace”.
              Example:
                Trade.SuperUI.Views => Trade.SuperUI.ViewModels ,but(!)
                Trade.SuperUI.Views.Views => Trade.SuperUI.Views.ViewModels
                Trade.SuperUI.RViews => Trade.SuperUI.RViews
             
-              If the View type namespace suffix section doesn't contains a "Views" suffix section and  the namespace 
+              If the View type namespace suffix section doesn't contain a "Views" suffix section and the namespace 
               has only one or two sections, in this case the suffix section "ViewModels"
-              (default see prop.ViewModelsNameSpaceSuffixSection) will be added. It forms a “expected namespace”.
+              (default see prop.ViewModelsNameSpaceSuffixSection) will be added. It forms an “expected namespace”.
              Example:
                Trade.TicketPanel => Trade.TicketPanel.ViewModel ,or(!)
                Trade => Trade.ViewModel
             
               If a type name(i.e.x:Class name) or x:Name contains "View" substring(default see prop."OldViewNamePart"), 
-              it will be replaced all occurrence on "ViewModel" substring(default see prop. "NewViewModelNamePart").
+              all occurrences will be replaced with the "ViewModel" substring(default see prop. "NewViewModelNamePart").
               They form a pair  of  "expected type names”.
              Example:
                TicketViewPanel => TicketViewModelPanel ,but(!)
@@ -450,10 +450,10 @@
               The list of candidate types and interfaces (see IncludeInterfaces) will be obtained from all loaded 
               assemblies by filtering with "expected  namespace". Each candidate type name will be examined 
               on best matching to “expected name”.
-              Each possible candidate name will be split into a cased parts and matched against "desired name candidate“ 
+              Each possible candidate name will be split into cased parts and matched against "desired name candidate“ 
               parts.
               The first candidate type with the full parts match will be selected.
-              If you set “UseMaxNameSubMatch” flag true, the first candidate with a sub-match type name will selected.
+              If you set “UseMaxNameSubMatch” flag true, the first candidate with a sub-match type name will be selected.
             
               Obtain instance of the View Model type.
             
@@ -512,14 +512,14 @@
         </member>
         <member name="P:MvvmBindingPack.AutoWireVmDataContext.ViewModelNamespaceOverwrite">
             <summary>
-            Overwrites the  x:Class namespace; it will be used for exact defining of the view model expected type
-            namespace. Original, the x:Class namespace will be ignored.
+            Overwrites the x:Class namespace; it will be used to define the exact view model expected type
+            namespace. The original x:Class namespace will be ignored.
             </summary>
         </member>
         <member name="P:MvvmBindingPack.AutoWireVmDataContext.ViewModelNameOverwrite">
             <summary>
-            Overwrites the  x:Class name; it will be used for exact type name defining  of view model expected type
-            name candidates. Original, the x:Class name will be ignored.
+            Overwrites the x:Class name; it will be used to define the exact type name of the view model expected type
+            name candidates. The original x:Class name will be ignored.
             </summary>
         </member>
         <member name="P:MvvmBindingPack.AutoWireVmDataContext.TargetPropertyName">
@@ -553,9 +553,9 @@
         </member>
         <member name="P:MvvmBindingPack.AutoWireVmDataContext.UseMaxNameSubMatch">
             <summary>
-             Defines the additional sub matching ("start with") rule when a  View Model expected name 
-             compared to a View Model candidate name. If it is set to 'true', the View Model expected name
-             is considered as a match to a name if starts with 'View Model expected name'. 
+             Defines the additional sub matching ("start with") rule used when a View Model expected name
+             is compared to a View Model candidate name. If it is set to 'true', a View Model candidate name
+             is considered a match if it starts with the 'View Model expected name'.
             </summary>
             <example>
             The View Model expected name "FrameCapturePrice" will match to the View Model 
@@ -564,13 +564,13 @@
         </member>
         <member name="P:MvvmBindingPack.AutoWireVmDataContext.ViewsNamespaceSuffixSection">
             <summary>
-            Defines the namespace section suffix (default "Views"). It will be replaced (if it is exist)
-             on the "ViewModelsNamespaceSuffixSection" property value. 
+            Defines the namespace section suffix (default "Views"). It will be replaced (if it exists)
+             with the "ViewModelsNamespaceSuffixSection" property value.
             </summary>
             <remarks>Ignored when the "ViewModelNamespaceOverwrite" is set.</remarks>
             <example>
-            The namespace 'Trade.GUI.Application.Views' will be transfered into  'Trade.GUI.Application.ViewModels'
-            The namespace 'Trade.GUI.Application' will be transfered into  'Trade.GUI.Application.ViewModels'.
+            The namespace 'Trade.GUI.Application.Views' will be transformed into 'Trade.GUI.Application.ViewModels'.
+            The namespace 'Trade.GUI.Application' will be transformed into 'Trade.GUI.Application.ViewModels'.
             </example>
         </member>
         <member name="P:MvvmBindingPack.AutoWireVmDataContext.ViewModelsNamespaceSuffixSection">
@@ -578,36 +578,36 @@
              Defines the namespace section suffix  (default "ViewModels"). It will be used as a replacement.
             </summary>
             <example>
-            The namespace 'Trade.GUI.Application.Views' will be transfered into  'Trade.GUI.Application.ViewModels'
-            The namespace 'Trade.GUI.Application' will be transfered into  'Trade.GUI.Application.ViewModels'
+            The namespace 'Trade.GUI.Application.Views' will be transformed into 'Trade.GUI.Application.ViewModels'.
+            The namespace 'Trade.GUI.Application' will be transformed into 'Trade.GUI.Application.ViewModels'.
             </example>
             <remarks>Ignored when the "ViewModelNamespaceOverwrite" is set.</remarks>
         </member>
         <member name="P:MvvmBindingPack.AutoWireVmDataContext.OldViewNamePart">
-             <summary>
-            Defines the part of the class type name (default "View"). If it is exist, it will be replaced on the value 
-             of the property "NewViewModelNamePart". It is ignored when the "ViewModelNameOverwrite" is set.
-             </summary>
-             <example>
-             The name "MainPageView" will be transfered into  "MainPageViewModel".
-             The name "MainPageViewFrame_1" will be transfered into  "MainPageViewModelFrame_1".
-             The name "MainPage" will be the same "MainPage".
-             </example>
+            <summary>
+            Defines the part of the class type name (default "View"). If it exists, it will be replaced with the value
+            of the property "NewViewModelNamePart". It is ignored when the "ViewModelNameOverwrite" is set.
+            </summary>
+            <example>
+            The name "MainPageView" will be transformed into "MainPageViewModel".
+            The name "MainPageViewFrame_1" will be transformed into "MainPageViewModelFrame_1".
+            The name "MainPage" will stay "MainPage".
+            </example>
         </member>
         <member name="P:MvvmBindingPack.AutoWireVmDataContext.NewViewModelNamePart">
             <summary>
-            Defines the part of the class type name (default "ViewModel").It is ignored when the "ViewModelNameOverwrite" is set. 
+            Defines the part of the class type name (default "ViewModel"). It is ignored when the "ViewModelNameOverwrite" is set.
             </summary>
         </member>
         <member name="P:MvvmBindingPack.AutoWireVmDataContext.IncludeInterfaces">
             <summary>
             If it is set to 'true', there will be included interfaces from the loaded assemblies into the list of type candidates.
-            Default value is true. It allows to use the interfaces in ViewModelNameOverwrite  and resolve them via IoC container.
+            Default value is true. It allows using interfaces in ViewModelNameOverwrite and resolving them via the IoC container.
             </summary>
         </member>
         <member name="P:MvvmBindingPack.AutoWireVmDataContext.IocXName">
             <summary>
-             Ioc resolver flag.f it is set to 'true', the  IoC type will be attempted to be resolved with using type and x:Name (if it was set!!!).
+             IoC resolver flag. If it is set to 'true', the IoC container will try to resolve the type using both the type and the x:Name (if it was set).
              Default value is false.
             </summary>
         </member>
@@ -635,10 +635,10 @@
         </member>
         <member name="P:MvvmBindingPack.BindCommand.Source">
             <summary>
-            It is a "back-door" feature which allows to setup the source object. If it is not set on, by default,
+            It is a "back-door" feature which allows setting up the source object. If it is not set, by default,
             the markup extension will use the defined DataContext property value.
             It is referring to the source object which has the method or property used by the markup extension. 
-            There may be used {IocBinding ...} or other "agnostic" mark up extension(not {Binding ...}) which provides by the independent way a source object.
+            There may be used {IocBinding ...} or other "agnostic" mark up extension(not {Binding ...}) which provides a source object independently.
             </summary>
         </member>
         <member name="M:MvvmBindingPack.BindCommand.#ctor">
@@ -655,7 +655,7 @@
         <member name="M:MvvmBindingPack.BindCommand.ObtainSourceObject(System.IServiceProvider)">
             <summary>
             Get a source object for binding. 
-            If it is not set on, by default the method will search the first defined DataContext property value.
+            If it is not set, by default the method will search the first defined DataContext property value.
             </summary>
             <param name="serviceProvider">Object that can provide services for the markup extension.</param>
             <returns>Reference to a source object.</returns>
@@ -679,7 +679,7 @@
         </member>
         <member name="P:MvvmBindingPack.BindCommandBase.ResolvedCommand">
             <summary>
-            THe ICommand interface proxy class hat was provided as a resulted.
+            The <see cref="T:System.Windows.Input.ICommand"/> proxy instance that was resolved and provided as the result.
             </summary>
         </member>
         <member name="M:MvvmBindingPack.BindCommandBase.ObtainSourceObject(System.IServiceProvider)">
@@ -691,69 +691,69 @@
         </member>
         <member name="P:MvvmBindingPack.BindCommandBase.WeakBinding">
             <summary>
-            If set on true, it will be used weak references when binding.
-            This mode will provide weak referenced 'event CanExecuteChanged' for <see cref="T:System.Windows.Input.ICommand"/> interface.
+            If set to true, weak references are used when binding.
+            This mode provides a weak referenced 'event CanExecuteChanged' for the <see cref="T:System.Windows.Input.ICommand"/> interface.
             </summary>
         </member>
         <member name="P:MvvmBindingPack.BindCommandBase.DeepScanAllTrees">
             <summary>
-             If it is set to “true”, all DataContext properties in the logical tree will be scanned until the math to a property
-             or method name (PropertyName, MethodName). Smart feature allows to ignore the current DataContext property value and
-             traverse to other parent DataContext value.If set on true, it will cause to scan for the DataContext property objects
-             over the trees and get the first one that contains the binding property or method. It used in case when there is need 
-             to ignore the binding ItemsSource DataContext for the ItemsControl item, just bind a Button to a View Model for 
-             the item of the ListView or so on.
+             If it is set to “true”, all DataContext properties in the logical tree will be scanned until a match to a property
+             or method name (PropertyName, MethodName) is found. This smart feature allows ignoring the current DataContext property value and
+             traversing to another parent DataContext value. It scans the DataContext property objects
+             over the trees and gets the first one that contains the binding property or method. It is used when there is a need
+             to ignore the ItemsSource DataContext of an ItemsControl item, for example to bind a Button to a View Model instead of
+             the item of a ListView.
             </summary>
         </member>
         <member name="P:MvvmBindingPack.BindCommandBase.ExecuteMethodName">
             <summary>
             The method name of a source instance that performs as <see cref="M:System.Windows.Input.ICommand.Execute(System.Object)"/> method.
-            It's mutually exclusive versus 'ExecutePropertyName'.
+            It's mutually exclusive with 'ExecutePropertyName'.
             </summary>
         </member>
         <member name="P:MvvmBindingPack.BindCommandBase.ExecutePropertyName">
             <summary>
             The property name of a source instance that has a type of <see cref="T:System.Action"/> delegate
             that performs as <see cref="M:System.Windows.Input.ICommand.Execute(System.Object)"/> method.
-            It's mutually exclusive versus 'ExecuteMethodName'.
+            It's mutually exclusive with 'ExecuteMethodName'.
             </summary>
         </member>
         <member name="P:MvvmBindingPack.BindCommandBase.CanExecuteBooleanPropertyName">
             <summary>
-            The property name of a source instance that refers to Boolean property that would be return 
-            by <see cref="M:System.Windows.Input.ICommand.CanExecute(System.Object)"/> method. INotifyPropertyChanged interface will be subscribed
-            to trigger event "event EventHandler <see cref="E:System.Windows.Input.ICommand.CanExecuteChanged"/>".
-            It's mutually exclusive versus CanExecuteMethodName, CanExecutePropertyName,
+            The property name of a source instance that refers to a Boolean property whose value is returned
+            by the <see cref="M:System.Windows.Input.ICommand.CanExecute(System.Object)"/> method. The INotifyPropertyChanged interface is subscribed to
+            trigger the "event EventHandler <see cref="E:System.Windows.Input.ICommand.CanExecuteChanged"/>".
+            It's mutually exclusive with CanExecuteMethodName, CanExecutePropertyName,
             EventToInvokeCanExecuteChanged and PropertyActionCanExecuteChanged.
             </summary>
         </member>
         <member name="P:MvvmBindingPack.BindCommandBase.CanExecuteMethodName">
             <summary>
             The method name of a source instance that performs as <see cref="M:System.Windows.Input.ICommand.CanExecute(System.Object)"/> method.
-            It's mutually exclusive versus 'CanExecutePropertyName'.
+            It's mutually exclusive with 'CanExecutePropertyName'.
             </summary>
         </member>
         <member name="P:MvvmBindingPack.BindCommandBase.CanExecutePropertyName">
             <summary>
             The property name of a source instance that has a type of System.Func &lt; object, bool &gt; delegate
             that performs as <see cref="M:System.Windows.Input.ICommand.CanExecute(System.Object)"/> method.
-            It's mutually exclusive versus 'CanExecuteMethodName'.
+            It's mutually exclusive with 'CanExecuteMethodName'.
             </summary>
         </member>
         <member name="P:MvvmBindingPack.BindCommandBase.EventToInvokeCanExecuteChanged">
             <summary>
-            Name of an event class member to which will be added a delegate for rising an event in the proxy class, "event EventHandler <see cref="E:System.Windows.Input.ICommand.CanExecuteChanged"/>".
-            Notification delegate of types <see cref="T:System.Action"/> or <see cref="T:System.EventHandler"/> will be added or removed synchronously when the event handler will be add or removed in 
+            Name of an event member of the source class to which a delegate is added for raising the proxy class event, "event EventHandler <see cref="E:System.Windows.Input.ICommand.CanExecuteChanged"/>".
+            A notification delegate of type <see cref="T:System.Action"/> or <see cref="T:System.EventHandler"/> is added or removed synchronously when an event handler is added or removed in
             "event EventHandler <see cref="E:System.Windows.Input.ICommand.CanExecuteChanged"/>".
-            It's mutually exclusive versus 'PropertyActionCanExecuteChanged'.
+            It's mutually exclusive with 'PropertyActionCanExecuteChanged'.
             </summary>
         </member>
         <member name="P:MvvmBindingPack.BindCommandBase.PropertyActionCanExecuteChanged">
             <summary>
-            Name of a property that will accept a delegate of <see cref="T:System.Action"/> type that can be used for rising an event in the proxy class, "event EventHandler <see cref="E:System.Windows.Input.ICommand.CanExecuteChanged"/>".
-            Notification delegate of types <see cref="T:System.Action"/> or <see cref="T:System.EventHandler"/> will be set or cleared synchronously when the event handler will be add or removed in 
+            Name of a property that accepts a delegate of <see cref="T:System.Action"/> type that can be used for raising the proxy class event, "event EventHandler <see cref="E:System.Windows.Input.ICommand.CanExecuteChanged"/>".
+            A notification delegate of type <see cref="T:System.Action"/> or <see cref="T:System.EventHandler"/> is set or cleared synchronously when an event handler is added or removed in
             "event EventHandler <see cref="E:System.Windows.Input.ICommand.CanExecuteChanged"/>".
-            It's mutually exclusive versus 'EventToInvokeCanExecuteChanged'.
+            It's mutually exclusive with 'EventToInvokeCanExecuteChanged'.
             </summary>
         </member>
         <member name="M:MvvmBindingPack.BindCommandBase.ProvideValue(System.IServiceProvider)">
@@ -835,10 +835,10 @@
         </member>
         <member name="P:MvvmBindingPack.BindEventHandler.Source">
             <summary>
-            It is a "back-door" feature which allows to setup the source object. If it is not set on, by default,
+            It is a "back-door" feature which allows setting up the source object. If it is not set, by default,
             the markup extension will use the defined DataContext property value.
             It is referring to the source object which has the method or property used by the markup extension. 
-            There may be used {IocBinding ...} or other "agnostic" mark up extension(not {Binding ...}) which provides by the independent way a source object.
+            There may be used {IocBinding ...} or other "agnostic" mark up extension(not {Binding ...}) which provides a source object independently.
             </summary>
         </member>
         <member name="M:MvvmBindingPack.BindEventHandler.#ctor">
@@ -855,7 +855,7 @@
         <member name="M:MvvmBindingPack.BindEventHandler.ObtainSourceObject(System.IServiceProvider)">
             <summary>
             Get source object for binding. 
-            If it is not set on, by default the method will search the first defined DataContext property value.
+            If it is not set, by default the method will search the first defined DataContext property value.
             </summary>
             <param name="serviceProvider">An object that can provide services for the markup extension.</param>
             <returns>Reference to a source object.</returns>
@@ -1102,7 +1102,7 @@
         </member>
         <member name="M:MvvmBindingPack.BindHelper.ValidateValue(System.Object,System.String,System.String,System.String,System.Type)">
             <summary>
-            Validates an object if it is match to the type or/and members content.
+            Validates an object if it matches the type and/or members content.
             </summary>
             <param name="value">The object to validate.</param>
             <param name="methodName">The method name in the dependency property object.
@@ -1297,7 +1297,7 @@
         </member>
         <member name="M:MvvmBindingPack.BindHelper.LocateDependencyPropertyFromTypeHive(System.String,System.String)">
             <summary>
-            Locates a dependency by looking of the proper name of static filed in located type in loaded assemblies.
+            Locates a dependency property by looking up the proper name of a static field in the located type in loaded assemblies.
             </summary>
             <param name="propertyName">Property name.</param>
             <param name="typeName"></param>
@@ -1313,15 +1313,15 @@
         </member>
         <member name="M:MvvmBindingPack.BindHelper.LocateDependencyPropertyKeyFromTypeHive(System.String,System.String)">
             <summary>
-            Locates a dependency by looking of the proper name of static filed in located type in loaded assemblies.
+            Locates a dependency property key by looking up the proper name of a static field in the located type in loaded assemblies.
             </summary>
             <param name="propertyName">Property name.</param>
             <param name="typeName"></param>
-            <returns> Returns System.Windows.DependencyProperty object or null.</returns>
+            <returns> Returns System.Windows.DependencyPropertyKey object or null.</returns>
         </member>
         <member name="M:MvvmBindingPack.BindHelper.LocateRoutedEventFromTypeHive(System.String,System.String)">
             <summary>
-            Locates a routed event by looking of the proper name of static filed in located type in loaded assemblies.
+            Locates a routed event by looking up the proper name of a static field in the located type in loaded assemblies.
             </summary>
             <param name="eventName">Event name.</param>
             <param name="typeName"></param>
@@ -1338,7 +1338,7 @@
         <member name="M:MvvmBindingPack.BindHelper.SplitNameByCase(System.String)">
             <summary>
             Splits the name into  parts by a capital case and '_'.
-            The character '_' doesn't include into the name part.
+            The character '_' is not included in the name part.
             </summary>
             <param name="pascalCasedName"></param>
             <returns>The list of parts.</returns>
@@ -1358,7 +1358,7 @@
         </member>
         <member name="M:MvvmBindingPack.BindHelper.CheckKnownTypePrefix(System.String)">
             <summary>
-            Checks if the method names starts from the specifics prefixes.
+            Checks if the method name starts with one of the specified prefixes.
             </summary>
             <param name="fullName">The method name.</param>
             <returns>True if it starts from the specific prefix.</returns>
@@ -1478,7 +1478,7 @@
         </member>
         <member name="F:MvvmBindingPack.XClassTypeNameElement.XClassType">
             <summary>
-            The type that owners this dependency object.
+            The type that owns this dependency object.
             </summary>
         </member>
         <member name="F:MvvmBindingPack.XClassTypeNameElement.XClassDependencyObject">
@@ -1527,7 +1527,7 @@
         <member name="M:MvvmBindingPack.BindXAML.GetAddEvents(System.Windows.DependencyObject)">
             <summary>
             The attached dependency property returns the fake collection; it's used to add events to a FrameWorkElement object.
-            It provides the fake collection which executes the the delegate "ProcessAddEventItems" 
+            It provides the fake collection which executes the delegate "ProcessAddEventItems" 
             when "Add" a new item to the collection.
             </summary>
             <param name="dependencyObject">The target object for an attached dependency property.</param>
@@ -1543,7 +1543,7 @@
         <member name="M:MvvmBindingPack.BindXAML.GetAddPropertyChangeEvents(System.Windows.DependencyObject)">
             <summary>
             The attached dependency property returns the fake collection; it's used to add events to a FrameWorkElement object.
-            It provides the fake collection which executes the the delegate "ProcessAddEventItems" 
+            It provides the fake collection which executes the delegate "ProcessAddEventItems" 
             when "Add" a new item to the collection.
             </summary>
             <param name="dependencyObject">The target object for an attached dependency property.</param>
@@ -1609,7 +1609,7 @@
         <member name="M:MvvmBindingPack.BindXAML.GetProcessMvvmExtensions(System.Windows.DependencyObject)">
             <summary>
             The attached dependency property returns the fake collection; it's used to add events to a FrameWorkElement object.
-            It provides the fake collection which executes the the delegate "ProcessAddEventItems" 
+            It provides the fake collection which executes the delegate "ProcessAddEventItems" 
             when "Add" a new item to the collection.
             </summary>
             <param name="dependencyObject">The target object for an attached dependency property.</param>
@@ -1630,7 +1630,7 @@
         </member>
         <member name="P:MvvmBindingPack.ViewModelClassAliasAttribute.Aliases">
             <summary>
-            Contains a collection of the View model  aliases.
+            Contains a collection of the View Model aliases.
             </summary>
         </member>
         <member name="M:MvvmBindingPack.ViewModelClassAliasAttribute.#ctor(System.String)">
@@ -1641,7 +1641,7 @@
         </member>
         <member name="T:MvvmBindingPack.ViewXNameAliasAttribute">
             <summary>
-            The mapping attribute that marks a filed, method or property name (or x:Name candidate)
+            The mapping attribute that marks a field, method or property name (or x:Name candidate)
             with set alias "names" + "targets" for View XAML x:Name element.
             </summary>
         </member>
@@ -1727,7 +1727,7 @@
         <member name="T:MvvmBindingPack.ViewXNameSourceTargetMappingAttribute">
             <summary>
             The mapping attribute that marks a field reference to ViewXNameSourceTarget type for
-             a View XAML x:Name element. This class is used to access to properties or events of the View XAML element.
+             a View XAML x:Name element. This class is used to access properties or events of the View XAML element.
             </summary>
         </member>
         <member name="P:MvvmBindingPack.ViewXNameSourceTargetMappingAttribute.AliasName">
@@ -1750,7 +1750,7 @@
         <member name="T:MvvmBindingPack.AppendViewModelAttribute">
             <summary>
             Defines the mapping attribute that appends(extends) the bindings list candidates with the reference type object members.
-            Value type, boxed value type and types started with "System" .. "MicroSoft" will be ignored.
+            Value type, boxed value type and types starting with "System" .. "Microsoft" will be ignored.
             The members are appended to a list, they are not inserted in the middle of the contained attribute class.
             They have a low priority in the lookup. Recursive view model appending is not supported.
             </summary>
@@ -1782,18 +1782,18 @@
         </member>
         <member name="F:MvvmBindingPack.CommandHandlerProxy._setupDelegateAction">
             <summary>
-            The outer delegates that used to subscribes with notification delegate to void NotifyCanExecuteChanged();
+            The outer delegates that are used to subscribe with a notification delegate to void NotifyCanExecuteChanged();
             </summary>
         </member>
         <member name="F:MvvmBindingPack.CommandHandlerProxy._setupDelegateEventHandler">
             <summary>
-            The outer delegates that used to subscribes with notification delegate to void NotifyCanExecuteChanged(object sender, EventArgs e);
+            The outer delegates that are used to subscribe with a notification delegate to void NotifyCanExecuteChanged(object sender, EventArgs e);
             </summary>
         </member>
         <member name="F:MvvmBindingPack.CommandHandlerProxy._outerBooleanPropertyInfo">
             <summary>
             The outer Boolean property info and the target object that refers to
-            a flag which should be return by  <see cref="M:System.Windows.Input.ICommand.CanExecute(System.Object)"/> method.
+            a flag which should be returned by the <see cref="M:System.Windows.Input.ICommand.CanExecute(System.Object)"/> method.
             </summary>
         </member>
         <member name="E:MvvmBindingPack.CommandHandlerProxy.CanExecuteChanged">
@@ -2079,13 +2079,13 @@
             <summary>
             The method name of the source instance that has RoutedEventHandler delegate signature.
             The method name is used to search in DataContext object methods.
-            It's priority versus 'PropertyName'.
+            It has priority over 'PropertyName'.
             </summary>
         </member>
         <member name="P:MvvmBindingPack.LocateDataContext.PropertyName">
             <summary>
             The property name is used to search in DataContext object properties.
-            It doesn't has a priority versus 'MethodName'. 
+            It has no priority over 'MethodName'.
             </summary>
         </member>
         <member name="M:MvvmBindingPack.LocateDataContext.ProvideValue(System.IServiceProvider)">
@@ -2191,27 +2191,27 @@
         </member>
         <member name="T:MvvmBindingPack.NotifyPropertyChangedBase">
             <summary>
-            Class implements the basic case of : INotifyPropertyChanged
+            Provides a basic implementation of <see cref="T:System.ComponentModel.INotifyPropertyChanged"/>.
             </summary>
         </member>
         <member name="E:MvvmBindingPack.NotifyPropertyChangedBase.PropertyChanged">
             <summary>
-            Implementation of INotifyPropertyChanged interface
+            Occurs when a property value changes.
             </summary>
         </member>
         <member name="M:MvvmBindingPack.NotifyPropertyChangedBase.NotifyPropertyChanged(System.String)">
             <summary>
-            This method is called by the Set accessory of each property.
+            This method is called by the set accessor of each property.
             </summary>
             <param name="propertyName">The CallerMemberName attribute that is applied to the optional 
-            propertyNameparameter causes the property name of the caller to be substituted as an argument.
+            propertyName parameter causes the property name of the caller to be substituted as an argument.
             </param>
         </member>
         <member name="M:MvvmBindingPack.NotifyPropertyChangedBase.NotifyPropertyChanged(System.Linq.Expressions.Expression{System.Func{System.Object}})">
             <summary>
-            Implementation of INotifyPropertyChanged interface
+            Raises <see cref="E:MvvmBindingPack.NotifyPropertyChangedBase.PropertyChanged"/> for the property selected by a lambda expression, for example <c>() =&gt; Name</c>.
             </summary>
-            <param name="exp">Lambda expression.</param>
+            <param name="exp">The lambda expression that selects the property.</param>
         </member>
         <member name="T:MvvmBindingPack.ServiceProvider">
             <summary>
@@ -2273,7 +2273,7 @@
         </member>
         <member name="P:MvvmBindingPack.ViewXNameSourceTarget.TargetName">
             <summary>
-            The target nameof the property or event.
+            The target name of the property or event.
             </summary>
         </member>
         <member name="P:MvvmBindingPack.ViewXNameSourceTarget.TargetObject">
@@ -2318,7 +2318,7 @@
         </member>
         <member name="P:MvvmBindingPack.ViewXNameSourceTarget.IsReadOnlyDpProperty">
             <summary>
-            Retruns true if the property is readonly.
+            Returns true if the property is readonly.
             </summary>
         </member>
         <member name="P:MvvmBindingPack.ViewXNameSourceTarget.IsProperty">

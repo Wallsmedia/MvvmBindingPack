@@ -45,33 +45,33 @@ namespace MvvmBindingPack;
 
 /// <summary>
 /// XAML WPF and Win Store Application -  MVVM Behavior Extension Enhancer.
-/// <para>The Behavior Extension Enhancer logic is based on using of the x:Name directive. x:Name directive uniquely identifies XAML-defined elements in a XAML namescope. </para>
+/// <para>The Behavior Extension Enhancer logic is based on the x:Name directive. The x:Name directive uniquely identifies XAML-defined elements in a XAML namescope. </para>
 /// <para> AutoWireViewConrols wires and binds x:Named XAML-defined elements or View XAML UI elements to View Model properties, methods and fields. </para>
-/// <para>The View (XAML) element targets are dependency properties or routing events. They are subject of binding to properties,fields and methods in a View Model class.</para>
+/// <para>The View (XAML) element targets are dependency properties or routing events. They are subject to binding to properties, fields and methods in a View Model class.</para>
 /// <para>__</para>
 /// 
 /// View Control General Wiring - Binding rules:
 /// <para>__</para>
 /// 
-/// <para> - The x:Named View (XAML) element can be bind one to many distinguish properties, fields or methods, in a View Model.</para>
-/// <para> - The View Model properties has a priority to bind over the methods. </para>
-/// <para> - The fist found match will be bind fist. The order of the declaration may be applicable in ambiguous cases.</para>
-/// <para> - It is used always the full name match, a part sub match is used as an option, see the 'UseMaxNameSubMatch' property.</para>
-/// <para> - One to One: The View Model property or event can be bind only once for one x:Named View XAML-defined element.</para> 
-/// <para> - View element targets will be bind to View Model element targets.</para> 
+/// <para> - The x:Named View (XAML) element can be bound to many distinct properties, fields or methods in a View Model.</para>
+/// <para> - The View Model properties have priority over methods when binding. </para>
+/// <para> - The first found match is bound first. The order of the declaration may be applicable in ambiguous cases.</para>
+/// <para> - The full name match is always used; a partial sub-match is optional, see the 'UseMaxNameSubMatch' property.</para>
+/// <para> - One to One: The View Model property or event can be bound only once to one x:Named View XAML-defined element.</para> 
+/// <para> - View element targets are bound to View Model element targets.</para> 
 /// <para> - The desired target names should be defined in the View Model.</para>
 /// <para> - The View Model name without targets will be ignored.</para>
 /// <para>__</para>
 /// 
 /// <para> View Model ==> View name matching rules:</para>
 /// <para> The name is split into parts by capital letter or '_'. </para>
-/// <para>   The character '_' is not included into parts.</para>
+/// <para>   The character '_' is not included in the parts.</para>
 /// <para>  - The View x:Name="_Example_Name_"   -> The x:Name is ignored as it starts with "_".</para>
 /// <para>__</para>
 /// 
-/// <para>  - The View name "Example_Name_"  will considered as matching parts {"Example","Name"}</para>
-/// <para>  - The View name "ExampleName"  will considered as matching parts {"Example","Name"}</para>
-/// <para>  - The View name "exampleName_Ver1"  will considered as matching parts {"example","Name","Ver1"}</para>
+/// <para>  - The View name "Example_Name_"  will be considered as matching parts {"Example","Name"}</para>
+/// <para>  - The View name "ExampleName"  will be considered as matching parts {"Example","Name"}</para>
+/// <para>  - The View name "exampleName_Ver1"  will be considered as matching parts {"example","Name","Ver1"}</para>
 /// <para>  - The attached property or event name should be set in format "TypeOwner.Name" example "Grid.Row", "Mouse.MouseMove" ...</para>
 /// <para>__</para>
 ///  
@@ -379,9 +379,9 @@ public class AutoWireViewConrols
 
     /// <summary>
     ///  Gets or sets the object to use as the wiring source i.e. View Model instance. It has priority over 'SourcePropertyName'.
-    /// It is a "back-door" feature which allows to setup the source object. If it is not set on, by default,
+    /// It is a "back-door" feature which allows setting up the source object. If it is not set, by default,
     /// the markup extension will use the defined DataContext property value or redefined by 'SourcePropertyName'.
-    /// There may be used {IocBinding ...} or other "agnostic" mark up extension(not {Binding ...}) which provides by the independent way a source object.
+    /// There may be used {IocBinding ...} or other "agnostic" mark up extension(not {Binding ...}) which provides a source object independently.
     /// </summary>
     public object Source { get; set; }
 
@@ -726,7 +726,7 @@ public class AutoWireViewConrols
             // filter by View Model target names
             // Case - II x:Named XAML-defined element without a list of target names(i.e. dependency properties on routing events).
             // Example x:Name="NameNameName".
-            // View element targets will be bind to View Model element targets. 
+            // View element targets are bound to View Model element targets.
             // The desired target names should be defined in the View Model.
             // The View Model name without targets will be ignored
             resolvedTarget = ResolveViewTargetNameFromList(propertyLocatedCandidate.ViewModelNameCandidate.TargetLinkNames, xNameEntity);

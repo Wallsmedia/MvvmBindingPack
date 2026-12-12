@@ -435,7 +435,7 @@ public static partial class BindHelper
     }
 
     /// <summary>
-    /// Validates an object if it is match to the type or/and members content.
+    /// Validates an object if it matches the type and/or members content.
     /// </summary>
     /// <param name="value">The object to validate.</param>
     /// <param name="methodName">The method name in the dependency property object.

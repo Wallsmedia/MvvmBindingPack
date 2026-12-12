@@ -61,20 +61,20 @@ public partial class CommandHandlerProxy : ICommand
     readonly object _outerEventTarget;
 
     /// <summary>
-    /// The outer delegates that used to subscribes with notification delegate to void NotifyCanExecuteChanged();
+    /// The outer delegates that are used to subscribe with a notification delegate to void NotifyCanExecuteChanged();
     /// </summary>
     readonly Action<Action> _setupDelegateAction;
     readonly Action<Action> _removeDelegateAction;
 
     /// <summary>
-    /// The outer delegates that used to subscribes with notification delegate to void NotifyCanExecuteChanged(object sender, EventArgs e);
+    /// The outer delegates that are used to subscribe with a notification delegate to void NotifyCanExecuteChanged(object sender, EventArgs e);
     /// </summary>
     readonly Action<EventHandler> _setupDelegateEventHandler;
     readonly Action<EventHandler> _removeDelegateEventHandler;
 
     /// <summary>
     /// The outer Boolean property info and the target object that refers to
-    /// a flag which should be return by  <see cref="ICommand.CanExecute"/> method.
+    /// a flag which should be returned by the <see cref="ICommand.CanExecute"/> method.
     /// </summary>
     readonly PropertyInfo _outerBooleanPropertyInfo;
     readonly object _propertyBooleanTarget;

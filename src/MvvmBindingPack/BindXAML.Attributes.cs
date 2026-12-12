@@ -35,7 +35,7 @@ public class ViewModelClassAliasAttribute : Attribute
 {
     List<string> _aliases = new List<string>();
     /// <summary>
-    /// Contains a collection of the View model  aliases.
+    /// Contains a collection of the View Model aliases.
     /// </summary>
     public List<string> Aliases
     {
@@ -70,7 +70,7 @@ public class ViewModelClassAliasAttribute : Attribute
 }
 
 /// <summary>
-/// The mapping attribute that marks a filed, method or property name (or x:Name candidate)
+/// The mapping attribute that marks a field, method or property name (or x:Name candidate)
 /// with set alias "names" + "targets" for View XAML x:Name element.
 /// </summary>
 [AttributeUsageAttribute(AttributeTargets.Method | AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = true)]
@@ -350,7 +350,7 @@ public class ViewXNameSourceObjectMappingAttribute : Attribute
 
 /// <summary>
 /// The mapping attribute that marks a field reference to ViewXNameSourceTarget type for
-///  a View XAML x:Name element. This class is used to access to properties or events of the View XAML element.
+///  a View XAML x:Name element. This class is used to access properties or events of the View XAML element.
 /// </summary>
 [AttributeUsageAttribute(AttributeTargets.Field, AllowMultiple = true)]
 public class ViewXNameSourceTargetMappingAttribute : Attribute
@@ -413,7 +413,7 @@ public class ViewXNameSourceTargetMappingAttribute : Attribute
 
 /// <summary>
 /// Defines the mapping attribute that appends(extends) the bindings list candidates with the reference type object members.
-/// Value type, boxed value type and types started with "System" .. "MicroSoft" will be ignored.
+/// Value type, boxed value type and types starting with "System" .. "Microsoft" will be ignored.
 /// The members are appended to a list, they are not inserted in the middle of the contained attribute class.
 /// They have a low priority in the lookup. Recursive view model appending is not supported.
 /// </summary>

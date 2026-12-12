@@ -6,9 +6,9 @@ Full details of package using link: [MvvmBindingPack - Wiki ](https://github.com
 - NuGet.org package http://www.nuget.org/packages/MvvmBindingPack/ 
 - NuGet.org package http://www.nuget.org/packages/MvvmBindingPack.Debug/ 
 
-# Version: 9.0.0
+# Version: 11.0.0
 **.Net Core App windows Desktop support**
-- Supports: **net9.0**
+- Supports: **net11.0**
 
 
 ## Setup DotNet Core DI container example for App.xaml.cs
